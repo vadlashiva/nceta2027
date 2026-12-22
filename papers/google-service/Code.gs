@@ -650,7 +650,7 @@ function mail_(to, subject, body, s) {
 }
 
 function owner_() { return Session.getEffectiveUser().getEmail(); }
-function sign_(s) { return '\n\nWith regards,\nOrganising Committee, ' + s.ConferenceShort + '\nKishkinda University, Ballari'; }
+function sign_(s) { return '\n\nWith regards,\nOrganising Committee, ' + s.ConferenceShort + '\nDepartment of Computer Science and Engineering\nKishkinda University, Ballari'; }
 function authorLink_(p, s) { return link_(s, 'p=status&id=' + encodeURIComponent(p.ID) + '&t=' + p.Token); }
 function link_(s, part) { return s.SiteUrl + '#' + part; } // after "#", so the private key is never sent to GitHub's servers
 
