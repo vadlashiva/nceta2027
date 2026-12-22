@@ -67,6 +67,7 @@ function setup() {
   var ss = SHEET_ID ? SpreadsheetApp.openById(SHEET_ID) : SpreadsheetApp.getActiveSpreadsheet();
   var props = PropertiesService.getScriptProperties();
   props.setProperty('SHEET_ID', ss.getId());
+  MEMO = { sheets: {}, rows: {} };
   Object.keys(TABS).forEach(function (name) {
     var sh = ss.getSheetByName(name);
     if (sh) { sh.getRange(1, 1, 1, TABS[name].length).setValues([TABS[name]]); return; } // adds columns from a newer version
@@ -121,6 +122,7 @@ function api(action, a) {
     if (!Object.prototype.hasOwnProperty.call(ACTIONS, action)) throw new Error('Unknown request.');
     if (/^ch/.test(action)) chair_(a.t);
     if (WRITES.indexOf(action) >= 0) { lock = LockService.getScriptLock(); lock.waitLock(25000); }
+    MEMO = { sheets: {}, rows: {} }; // read fresh data once we hold the lock
     return JSON.stringify({ ok: true, data: ACTIONS[action](a) });
   } catch (err) {
     return JSON.stringify({ ok: false, error: String(err.message || err) });
@@ -383,6 +385,7 @@ var ACTIONS = {
     var v = find_('Reviews', a.id);
     if (v.State === 'Completed') throw new Error('This review is complete and cannot be removed.');
     sheet_('Reviews').deleteRow(v._row);
+    delete MEMO.rows.Reviews;
     log_('Chair', 'Removed ' + v.ReviewerID + ' from ' + v.PaperID);
     return ACTIONS.chHome();
   },
@@ -665,13 +668,23 @@ function link_(s, part) { return s.SiteUrl + '#' + part; } // after "#", so the 
 
 /* ---------- sheet helpers: every cell is stored and read as text ---------- */
 
+var MEMO = { sheets: {}, rows: {} }; // kept for one request only, so the sheet is not reopened for every cell
+
 function sheet_(name) {
-  var id = PropertiesService.getScriptProperties().getProperty('SHEET_ID');
-  var sh = (id ? SpreadsheetApp.openById(id) : SpreadsheetApp.getActiveSpreadsheet()).getSheetByName(name);
+  if (MEMO.sheets[name]) return MEMO.sheets[name];
+  if (!MEMO.book) {
+    var id = PropertiesService.getScriptProperties().getProperty('SHEET_ID');
+    MEMO.book = id ? SpreadsheetApp.openById(id) : SpreadsheetApp.getActiveSpreadsheet();
+  }
+  var sh = MEMO.sheets[name] = MEMO.book.getSheetByName(name);
   if (!sh) throw new Error('The system is not set up yet. In the sheet, choose Conference > Set up.');
   return sh;
 }
 function rows_(name) {
+  if (!MEMO.rows[name]) MEMO.rows[name] = read_(name);
+  return MEMO.rows[name].map(function (r) { var c = {}; for (var k in r) c[k] = r[k]; return c; });
+}
+function read_(name) {
   var v = sheet_(name).getDataRange().getDisplayValues(), h = v.shift();
   return v.map(function (r, i) {
     var o = { _row: i + 2 };
@@ -683,13 +696,20 @@ function safe_(x) { x = x === undefined || x === null ? '' : String(x); return /
 function add_(name, o) {
   var list = [].concat(o);
   if (!list.length) return;
+  delete MEMO.rows[name];
   var sh = sheet_(name), h = TABS[name], n = sh.getLastRow() + 1, extra = n + list.length - 1 - sh.getMaxRows();
   if (extra > 0) sh.insertRowsAfter(sh.getMaxRows(), extra + 50);
   sh.getRange(n, 1, list.length, h.length).setNumberFormat('@').setValues(list.map(function (x) { return h.map(function (k) { return safe_(x[k]); }); }));
 }
 function set_(name, id, o) {
   var r = find_(name, id), sh = sheet_(name);
-  Object.keys(o).forEach(function (k) { sh.getRange(r._row, TABS[name].indexOf(k) + 1).setValue(safe_(o[k])); });
+  var kept = MEMO.rows[name].filter(function (x) { return x._row === r._row; })[0];
+  Object.keys(o).forEach(function (k) {
+    var v = o[k] === undefined || o[k] === null ? '' : String(o[k]);
+    if (kept[k] === v) return;
+    sh.getRange(r._row, TABS[name].indexOf(k) + 1).setValue(safe_(v));
+    kept[k] = v;
+  });
 }
 function find_(name, id) {
   var r = rows_(name).filter(function (x) { return x.ID === id; })[0];
@@ -700,7 +720,9 @@ function own_(r, id) { var v = find_('Reviews', id); if (v.ReviewerID !== r.ID) 
 function settings_() { var o = {}; rows_('Settings').forEach(function (r) { o[r.Key] = r.Value; }); return o; }
 function saveSetting_(k, v) {
   var r = rows_('Settings').filter(function (x) { return x.Key === k; })[0];
+  if (r && r.Value === v) return;
   if (r) sheet_('Settings').getRange(r._row, 2).setValue(safe_(v)); else add_('Settings', { Key: k, Value: v });
+  delete MEMO.rows.Settings;
 }
 function log_(who, what) { add_('Log', { When: now_(), Who: who, What: what }); }
 function index_(list) { var o = {}; list.forEach(function (x) { o[x.ID] = x; }); return o; }
