@@ -28,6 +28,12 @@ to several accounts, use an Incognito window with only that one.
 6. Put that address in [config.js](config.js) and commit.
 7. In the sheet choose **Conference > 2. Show my chair link**. Keep it private.
 
+**If Extensions > Apps Script shows "Page not found"** (this happens when several
+Google accounts are signed in): open [script.google.com](https://script.google.com)
+in the right account, choose **New project**, do steps 2 and 3 there, and put the
+sheet's ID in `SHEET_ID` at the top of `Code.gs`. Then choose **setup** in the
+function list and click **Run**. Run **showChairLink** to get the chair link by email.
+
 ## Run the conference
 
 1. **Settings:** fill in Organiser Emails and Reply To. Leave Email Mode on Test.
