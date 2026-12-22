@@ -10,7 +10,7 @@ NCETA-2027 is a platform for researchers, academicians, industry professionals, 
 
 | Activity | Date |
 |---|---|
-| Registration Deadline | 17 December 2026 |
+| Registration Deadline | 26 December 2026 |
 | Full Paper Submission | 21 December 2026 |
 | Acceptance Notification | 28 December 2026 |
 | Camera Ready Paper Submission | 4 January 2027 |
