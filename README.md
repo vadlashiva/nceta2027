@@ -11,7 +11,7 @@ NCETA-2027 is a platform for researchers, academicians, industry professionals, 
 | Activity | Date |
 |---|---|
 | Registration Deadline | 17 December 2026 |
-| Full Paper Submission | 18 December 2026 |
+| Full Paper Submission | 21 December 2026 |
 | Acceptance Notification | 28 December 2026 |
 | Camera Ready Paper Submission | 4 January 2027 |
 | Conference Dates | 7–8 January 2027 |
@@ -56,7 +56,7 @@ nceta2027/
 | Google Form link | Search for `forms.gle/REPLACE-WITH-YOUR-FORM` in `registration.html` |
 | UPI ID and QR code | Search for `nceta2027@upi` in `registration.html`; add `images/payment-qr.png` and swap the QR placeholder for `<img src="images/payment-qr.png" alt="UPI QR code for NCETA-2027 fees">` |
 | Bank details | Bank-transfer table in `registration.html` |
-| EasyChair link | Search for `https://easychair.org/` in `cfp.html` and `index.html` |
+| Paper system | See `papers/README.md` |
 | Hotels | `venue.html` |
 | Social media links | The `href="#"` links in the footer of every page |
 
