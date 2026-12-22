@@ -6,37 +6,37 @@
 <meta name="description" content="Submit papers, review and check results for NCETA-2027, Kishkinda University, Ballari.">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1724);--ink:light-dark(#16263a,#e6edf5);--mute:light-dark(#55677b,#a4b4c5);--line:light-dark(#d8e0e9,#2a3b4f);--soft:light-dark(#f4f7fa,#142334);--head:light-dark(#0b3563,#0a2a4e);--act:light-dark(#0b4f94,#7db6f0);--onact:light-dark(#fff,#04121f);--orange:#f47b20;--warn:light-dark(#9a4b00,#ffb765);--good:light-dark(#12663b,#7bd3a3);--bad:light-dark(#ab1f2d,#ff9fa6)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101a20);--ink:light-dark(#2b2f33,#e4eaed);--mute:light-dark(#596167,#a7b4ba);--line:light-dark(#d9dde0,#2c3b43);--soft:light-dark(#f7f8f9,#17242b);--head:light-dark(#007a9e,#00566f);--act:light-dark(#00759a,#5cc4e2);--onact:light-dark(#fff,#04181f);--go:#1f7f38;--warn:light-dark(#9a4b00,#ffb765);--good:light-dark(#1b6e31,#7bd3a3);--bad:light-dark(#ab1f2d,#ff9fa6)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{line-height:1.2;margin:0;text-wrap:balance}h1{font-size:clamp(24px,4vw,32px)}h2{font-size:22px}h3{font-size:17px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",Arial,Helvetica,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.2;margin:0;text-wrap:balance}h1{font-size:clamp(22px,3.4vw,28px)}h2{font-size:23px;color:var(--act)}h3{font-size:17px;color:var(--act)}
 p{margin:0 0 12px;max-width:70ch}a{color:var(--act)}
 .wrap{max-width:1180px;margin:auto;padding:0 max(16px,3vw)}
 h1{font-weight:700}
-header.top{background:var(--head);color:#fff;padding:26px 0;border-bottom:4px solid var(--orange)}header.top small{color:#d5e3f1;font-size:17px;display:block;margin-top:6px}
+header.top{background:var(--head);color:#fff;padding:20px 0;}header.top small{color:#fff;font-size:17px;display:block;margin-top:6px}
 .uni{background:#fff;padding:14px 0}.uni img{display:block;width:min(300px,76%);height:auto}
 nav{border-bottom:1px solid var(--line);overflow-x:auto}nav .wrap{display:flex;gap:4px}
 nav button{background:none;border:0;border-bottom:3px solid transparent;color:var(--mute);font:inherit;font-weight:600;font-size:16px;padding:12px;min-height:48px;cursor:pointer;flex:none}
-nav button:hover{color:var(--ink)}nav button[aria-current=page]{color:var(--ink);border-color:var(--orange)}
+nav button:hover{color:var(--ink)}nav button[aria-current=page]{color:var(--ink);border-color:var(--act)}
 main{padding:30px 0 56px;min-height:50vh}
 label{display:block;font-weight:600;margin:0 0 14px}label small{font-weight:400;color:var(--mute);display:block}
 input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid light-dark(#8a9bac,#51687f);border-radius:6px;padding:10px;min-height:44px;margin-top:4px}
 input[type=checkbox],input[type=radio]{width:20px;height:20px;min-height:0;margin:0;accent-color:var(--act);flex:none}
 textarea{min-height:110px;resize:vertical}
 .btn{font:inherit;font-weight:600;font-size:16px;min-height:44px;padding:9px 16px;border-radius:6px;border:1px solid var(--act);background:var(--bg);color:var(--act);cursor:pointer}
-.btn{transition:transform .15s,box-shadow .15s}.btn:hover:not(:disabled){box-shadow:0 0 0 3px light-dark(#0b4f9424,#7db6f033)}.btn.main{background:var(--act);color:var(--onact)}.btn.bad{border-color:var(--bad);color:var(--bad)}.btn:disabled{opacity:.5;cursor:default}.btn.sm{min-height:36px;padding:5px 11px;font-size:15px}
+.btn{transition:transform .15s,box-shadow .15s}.btn:hover:not(:disabled){box-shadow:0 0 0 3px light-dark(#00759a22,#5cc4e233)}.btn.main{background:var(--go);border-color:var(--go);color:#fff}.btn.bad{border-color:var(--bad);color:var(--bad)}.btn:disabled{opacity:.5;cursor:default}.btn.sm{min-height:36px;padding:5px 11px;font-size:15px}
 :focus-visible{outline:3px solid var(--act);outline-offset:2px}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:0 22px}
 .split{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:40px}
 .box{background:var(--soft);border-radius:8px;padding:18px}
 .mute{color:var(--mute)}.warn{color:var(--warn);font-weight:600}.good{color:var(--good);font-weight:600}.bad{color:var(--bad);font-weight:600}
-.pill{display:inline-block;border-radius:4px;padding:2px 9px;font-weight:600;font-size:14px;background:#e3ecf6;color:#0b3563}.pill.Accepted{background:#d9f0e3;color:#0d5230}.pill.Rejected{background:#fbe0e2;color:#8c1622}.pill.Revision{background:#fdefcf;color:#6a4300}.pill.Under{background:#e3ecf6;color:#0b3563}.pill.Withdrawn{background:#e6e9ed;color:#3d4a58}
+.pill{display:inline-block;border-radius:4px;padding:2px 9px;font-weight:600;font-size:14px;background:#dceff5;color:#00546e}.pill.Accepted{background:#d9f0e3;color:#0d5230}.pill.Rejected{background:#fbe0e2;color:#8c1622}.pill.Revision{background:#fdefcf;color:#6a4300}.pill.Under{background:#dceff5;color:#00546e}.pill.Withdrawn{background:#e6e9ed;color:#3d4a58}
 .pipe{display:grid;grid-template-columns:repeat(5,1fr);margin:0 0 24px;border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .pipe div{padding:14px 16px;color:var(--mute);font-weight:600;font-size:15px}.pipe div+div{border-left:1px solid var(--line)}
-.pipe b{display:block;font-size:32px;line-height:1.15;color:var(--ink);font-variant-numeric:tabular-nums}.pipe i{display:block;height:4px;border-radius:2px;background:var(--line);margin-top:10px;overflow:hidden}.pipe i i{margin:0;background:var(--orange)}
+.pipe b{display:block;font-size:32px;line-height:1.15;color:var(--ink);font-variant-numeric:tabular-nums}.pipe i{display:block;height:4px;border-radius:2px;background:var(--line);margin-top:10px;overflow:hidden}.pipe i i{margin:0;background:var(--act)}
 table{width:100%;border-collapse:collapse;font-size:15px}th{text-align:left;color:var(--mute);font-weight:600;border-bottom:2px solid var(--line);padding:8px}td{border-bottom:1px solid var(--line);padding:10px 8px;vertical-align:top}
 td .lnk{background:none;border:0;padding:0;font:inherit;font-weight:600;font-size:15px;color:var(--act);text-align:left;cursor:pointer}
 .bar{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px;align-items:center}.bar input,.bar select{width:auto;margin:0;flex:1 1 180px;max-width:300px}.bar input[type=checkbox]{flex:none}
@@ -48,12 +48,15 @@ dialog>div{padding:22px}dialog section{border-top:1px solid var(--line);padding:
 .score label{margin:0;position:relative}.score label input{position:absolute;opacity:0;width:44px;height:44px}.score label b{display:grid;place-items:center;width:44px;height:44px;border:1px solid light-dark(#8a9bac,#51687f);border-radius:6px;cursor:pointer}.score input:checked+b{background:var(--act);color:var(--onact);border-color:var(--act)}.score input:focus-visible+b{outline:3px solid var(--act);outline-offset:2px}
 pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:15px;background:var(--soft);padding:14px;border-radius:8px;margin:0 0 12px}
 .busy{cursor:progress}.busy .btn{pointer-events:none;opacity:.6}
-.doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.doors button{font:inherit;color:var(--ink);text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:22px 20px;cursor:pointer;display:flex;flex-direction:column;gap:4px;transition:border-color .15s,box-shadow .15s}.doors button:hover{border-color:var(--act);box-shadow:0 6px 18px light-dark(#0b356320,#0006)}.doors svg{width:44px;height:44px;padding:10px;border-radius:8px;background:var(--head);stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-bottom:12px;flex:none}.doors b{font-size:20px;line-height:1.25}.doors span{color:var(--mute)}.doors em{font-style:normal;font-weight:600;color:var(--act);margin-top:auto;padding-top:14px}
-.dates{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0}.dates li{border-top:2px solid var(--line);padding:16px 14px 0 0;position:relative;color:var(--mute)}.dates li::before{content:"";position:absolute;top:-8px;left:0;width:14px;height:14px;border-radius:50%;background:var(--orange);border:3px solid var(--bg);box-sizing:border-box;outline:2px solid var(--orange)}.dates b{display:block;font-size:18px;color:var(--ink)}
-footer.foot{background:var(--soft);border-top:1px solid var(--line);padding:22px 0;color:var(--mute);font-size:15px}footer.foot .wrap{display:flex;flex-wrap:wrap;gap:8px 40px;justify-content:space-between}footer.foot b{color:var(--ink)}
+.about{padding:36px 0 0}.about p{max-width:85ch}header.top .wrap{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:center;justify-content:space-between}.menu{display:flex;flex-wrap:wrap;gap:0 24px}.menu a,.menu button{font:inherit;color:#fff;background:none;border:0;padding:10px 0;text-decoration:none;cursor:pointer}.menu a:hover,.menu button:hover{text-decoration:underline;text-underline-offset:4px}.menu :focus-visible,header.top :focus-visible{outline-color:#fff}
+.hero{text-align:center;padding:8px 0 40px}.hero h2{font-size:clamp(24px,4vw,31px);max-width:34ch;margin:0 auto 12px}.hero p{font-size:18px;margin:0 auto 20px;max-width:58ch}.hero .row{justify-content:center}.hero .btn{padding:12px 20px;font-size:17px}
+.band{background:var(--soft);margin:0 calc(50% - 50vw);padding:36px calc(50vw - 50%);border-block:1px solid var(--line)}.band h2{margin-bottom:22px}
+.feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 40px}.feat>*{display:grid;align-content:start;grid-template-columns:48px minmax(0,1fr);column-gap:20px;align-items:start;font:inherit;color:var(--ink);text-align:left;background:none;border:0;padding:0}.feat svg{width:48px;height:48px;stroke:currentColor;fill:none;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;grid-row:1/3}.feat b{font-size:18px;color:var(--act);line-height:1.3}.feat button{cursor:pointer}.feat button b{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}.feat button:hover b{text-decoration-thickness:2px}
+.dates{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:26px 0}.dates li{border-top:2px solid var(--line);padding:16px 14px 0 0;position:relative;color:var(--mute)}.dates li::before{content:"";position:absolute;top:-8px;left:0;width:14px;height:14px;border-radius:50%;background:var(--act);border:3px solid var(--bg);box-sizing:border-box;outline:2px solid var(--act)}.dates b{display:block;font-size:18px;color:var(--ink)}
+footer.foot{background:var(--soft);border-top:3px solid var(--head);padding:22px 0;color:var(--mute);font-size:15px}footer.foot .wrap{display:flex;flex-wrap:wrap;gap:8px 40px;justify-content:space-between}footer.foot b{color:var(--ink)}
 tbody tr:hover{background:var(--soft)}
 @media(max-width:760px){.split{grid-template-columns:minmax(0,1fr);gap:20px}.pipe{grid-template-columns:repeat(6,1fr);gap:1px;background:var(--line)}.pipe div{grid-column:span 2;padding:12px;background:var(--bg);border:0!important}.pipe div:nth-child(n+4){grid-column:span 3}.pipe b{font-size:26px}header.top{padding:20px 0}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0 3px 7.5em}.stack td::before{content:attr(data-l);float:left;width:7em;margin-left:-7.5em;color:var(--mute)}.stack td:empty{display:none}.score{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:640px){.doors{grid-template-columns:minmax(0,1fr);gap:10px}.doors button{display:grid;grid-template-columns:44px 1fr;column-gap:14px;padding:16px}.doors svg{grid-row:1/4;margin:0}.doors em{padding-top:4px}}
+@media(max-width:640px){.feat{grid-template-columns:minmax(0,1fr);gap:22px}.hero{padding-bottom:30px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -98,19 +101,25 @@ const ask = (title, text, yes) => new Promise(ok => {
   let v = false; $('#ask-yes').onclick = () => { v = true; dlg.close(); }; dlg.addEventListener('close', () => ok(v), { once: true });
 });
 const labels = () => $$('.stack').forEach(t => { const n = $$('th', t).map(x => x.textContent); $$('tbody tr', t).forEach(r => [...r.cells].forEach((c, i) => c.dataset.l = n[i])); });
-const frame = (title, sub, body, nav = '') => { app.innerHTML = `<header class="top"><div class="wrap"><h1>${h(title)}</h1><small>${h(sub)}</small></div></header>${nav}<main><div class="wrap">${body}</div></main><footer class="foot"><div class="wrap"><span><b>Kishkinda University</b><br>Mount View Campus, Ballari-Siruguppa Road, Ballari District, Karnataka 583120</span><span><b>Contact</b><br>shivakumar@kishkindauniversity.edu.in</span></div></footer>`; labels(); };
+const frame = (title, sub, body, nav = '') => { app.innerHTML = `<header class="top"><div class="wrap"><div><h1>${h(title)}</h1><small>${h(sub)}</small></div><div class="menu"><button data-home>Home</button><a href="https://vadlashiva.github.io/nceta2027/" target="_top">Conference website</a><a href="https://vadlashiva.github.io/nceta2027/cfp.html" target="_top">Call for papers</a></div></div></header>${nav}<main><div class="wrap">${body}</div></main><footer class="foot"><div class="wrap"><span>&copy; 2026 Kishkinda University, Ballari, Karnataka</span><span><a href="https://www.kishkindauniversity.edu.in" target="_top">University website</a> | <a href="https://vadlashiva.github.io/nceta2027/contact.html" target="_top">Contact</a> | shivakumar@kishkindauniversity.edu.in</span></div></footer>`; labels(); const hb = $('[data-home]'); if (C.tracks) hb.onclick = home; else hb.remove(); };
 const opts = (list, v) => list.map(x => `<option${x === v ? ' selected' : ''}>${h(x)}</option>`).join('');
 const stat = s => `<span class="pill ${h(s)}">${h(s)}</span>`;
 
 /* ---------- home ---------- */
 const home = () => {
-  const card = (id, icon, t, d) => `<button id="${id}"><svg viewBox="0 0 24 24" aria-hidden="true">${icon}</svg><b>${t}</b><span>${d}</span><em>Open</em></button>`;
+  const I = {
+    pen: '<path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M12 17v-6M9.500 13.500 12 11l2.500 2.500"/>', list: '<path d="M4 5h16M4 10h9M4 15h6"/><path d="m13 17 2.500 2.500L20.500 14"/>',
+    team: '<circle cx="9" cy="8" r="3.500"/><path d="M3 20c0-3.500 2.500-6 6-6s6 2.500 6 6M16 5a3.500 3.500 0 0 1 0 6.500M17.500 14.500c2.200.8 3.500 2.800 3.500 5.500"/>',
+    eye: '<path d="M3 12s3.500-6 9-6 9 6 9 6-3.500 6-9 6-9-6-9-6z"/><path d="M4 20 20 4"/>', shield: '<path d="M12 3 5 6v5c0 5 3 8 7 10 4-2 7-5 7-10V6z"/><path d="m9 12 2 2 4-4"/>', mail: '<path d="M3 6h18v12H3z"/><path d="m3 7 9 7 9-7"/>'
+  };
+  const item = (tag, id, icon, t, d) => `<${tag}${id ? ` id="${id}"` : ''}><svg viewBox="0 0 24 24" aria-hidden="true">${I[icon]}</svg><b>${t}</b><span>${d}</span></${tag}>`;
   const when = (C.dates.find(d => /^conference/i.test(d)) || '').split(':').slice(1).join(':').trim();
-  frame(C.name, C.short + (when ? ', ' + when : ''), `<h2 style="margin-bottom:4px">Paper management system</h2><p class="mute" style="margin-bottom:20px">Submission, peer review and results in one place.</p><div class="doors">${card('h-author', '<path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M12 17v-6M9.500 13.500 12 11l2.500 2.500"/>', 'Authors', C.open ? 'Submit a paper or check its status' : 'Check your result and upload the camera-ready paper')}${card('h-review', '<path d="M4 5h16M4 10h9M4 15h6"/><path d="m13 17 2.500 2.500L20.500 14"/>', 'Reviewers', 'Read assigned papers and submit reviews')}${card('h-chair', '<circle cx="9" cy="8" r="3.500"/><path d="M3 20c0-3.500 2.500-6 6-6s6 2.500 6 6M16 5a3.500 3.500 0 0 1 0 6.500M17.500 14.500c2.200.8 3.500 2.800 3.500 5.500"/>', 'Chair', 'Assign reviewers, record decisions and inform authors')}</div>
-    ${C.dates.length ? `<h2 style="margin:40px 0 24px">Important dates</h2><ol class="dates">${C.dates.map(d => { const i = d.indexOf(':'); return `<li><b>${h(i < 0 ? d : d.slice(i + 1).trim())}</b>${h(i < 0 ? '' : d.slice(0, i))}</li>`; }).join('')}</ol>` : ''}`);
-  $('#h-author').onclick = author;
+  frame(C.short, when, `<div class="hero"><h2>${h(C.name)}</h2><p>Submit papers, review them and follow the results in one place. Reviews are handled by the Technical Review Committee of ${h(C.short)}, Kishkinda University, Ballari.</p><div class="row"><button class="btn main" id="go-a">${C.open ? 'Submit a paper' : 'Check your paper'}</button><button class="btn main" id="go-r">Reviewer login</button></div></div>
+    <div class="band"><h2>Consoles</h2><div class="feat">${item('button', 'h-author', 'pen', 'Author console', C.open ? 'Submit a paper, check its status and upload the camera-ready copy' : 'Check your result and upload the camera-ready copy')}${item('button', 'h-review', 'list', 'Reviewer console', 'Read assigned papers, score them and send comments')}${item('button', 'h-chair', 'team', 'Chair console', 'Assign reviewers, record decisions and inform authors')}${item('div', '', 'eye', 'Blind review', 'Author names are not shown to reviewers on the review page')}${item('div', '', 'shield', 'Conflict checks', 'Reviewers are kept away from papers from their own institution')}${item('div', '', 'mail', 'Results by email', 'Authors receive the decision with the reviewers\' comments')}</div></div>
+    ${C.dates.length ? `<h2 style="margin:36px 0 24px">Important dates</h2><ol class="dates">${C.dates.map(d => { const i = d.indexOf(':'); return `<li><b>${h(i < 0 ? d : d.slice(i + 1).trim())}</b>${h(i < 0 ? '' : d.slice(0, i))}</li>`; }).join('')}</ol>` : ''}<div class="about"><h2 style="margin-bottom:10px">About</h2><p>This paper management system is run by Kishkinda University, Ballari, for the university's own conference, ${h(C.short)}. It is organised by the Departments of Computer Science and Engineering, CSE (AI &amp; ML) and Computer Applications.</p><h2 style="margin:26px 0 10px">Support</h2><p>For questions about a paper or a review, write to the convenor at shivakumar@kishkindauniversity.edu.in and give your paper ID.</p></div>`);
+  $('#h-author').onclick = $('#go-a').onclick = author;
   $('#h-chair').onclick = () => show('<h2>Chair console</h2><p style="margin-top:10px">For security, this opens only from your private chair link. In the conference Google Sheet, choose Conference, then Show my chair link.</p><button class="btn main" data-close>Close</button>');
-  $('#h-review').onclick = () => {
+  $('#h-review').onclick = $('#go-r').onclick = () => {
     show('<h2>Reviewer console</h2><p style="margin-top:10px">Open the private link in your invitation email. If you cannot find it, we can send it again.</p><form id="rl"><label>Your email<input id="rl-email" type="email" required autocomplete="email"></label><div class="row"><button class="btn main">Email my link</button><button class="btn" type="button" data-close>Close</button></div></form>');
     $('#rl').onsubmit = run(async e => { e.preventDefault(); await call('rvLink', { email: $('#rl-email').value }); dlg.close(); say('If this address belongs to a reviewer, the link is on its way.'); });
   };
@@ -118,7 +127,7 @@ const home = () => {
 
 /* ---------- authors ---------- */
 const author = () => {
-  frame('Author console', C.short + ', ' + C.name, `<button class="btn sm" id="to-home" style="margin-bottom:20px">Home</button><div class="split"><div>${C.open ? `
+  frame('Author console', C.short + ', ' + C.name, `<div class="split"><div>${C.open ? `
     <form id="sub"><h2 style="margin-bottom:14px">Your paper</h2>
     <label>Paper title<input id="s-title" required maxlength="300"></label>
     <label>Abstract<textarea id="s-abstract" required minlength="40" maxlength="5000"></textarea></label>
@@ -131,7 +140,6 @@ const author = () => {
     <label class="tick" style="margin-bottom:16px"><input type="checkbox" id="s-ok" required>This work is original, unpublished and not under review elsewhere.</label>
     <button class="btn main">Submit paper</button></form>` : `<h2 style="margin-bottom:10px">Submissions are closed</h2><p>New papers are no longer accepted. If you have already submitted, you can check your paper here.</p>`}</div>
     <form id="chk" class="box" style="align-self:start"><h2 style="margin-bottom:12px">Check your paper</h2><label>Paper ID<input id="c-id" required placeholder="NCETA27-P101"></label><label>Corresponding author's email<input id="c-email" type="email" required></label><button class="btn main">Check status</button></form></div>`);
-  $('#to-home').onclick = home;
   $('#chk').onsubmit = run(async e => { e.preventDefault(); const k = { id: $('#c-id').value, email: $('#c-email').value }; status(await call('status', k), k); });
   if ($('#sub')) $('#sub').onsubmit = run(async e => {
     e.preventDefault();
