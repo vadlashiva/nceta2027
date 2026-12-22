@@ -65,6 +65,8 @@ function onOpen() {
 
 function setup() {
   var ss = SHEET_ID ? SpreadsheetApp.openById(SHEET_ID) : SpreadsheetApp.getActiveSpreadsheet();
+  var props = PropertiesService.getScriptProperties();
+  props.setProperty('SHEET_ID', ss.getId());
   Object.keys(TABS).forEach(function (name) {
     var sh = ss.getSheetByName(name);
     if (sh) { sh.getRange(1, 1, 1, TABS[name].length).setValues([TABS[name]]); return; } // adds columns from a newer version
@@ -75,8 +77,6 @@ function setup() {
   });
   var have = settings_();
   DEFAULTS.forEach(function (d) { if (!(d[0] in have)) add_('Settings', { Key: d[0], Value: d[1], Meaning: d[2] }); });
-  var props = PropertiesService.getScriptProperties();
-  props.setProperty('SHEET_ID', ss.getId());
   if (!props.getProperty('CHAIR_KEY')) props.setProperty('CHAIR_KEY', token_());
   if (!props.getProperty('FOLDER_ID')) props.setProperty('FOLDER_ID', DriveApp.createFolder('NCETA-2027 Papers (private)').getId());
 }
