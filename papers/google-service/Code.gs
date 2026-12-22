@@ -432,7 +432,7 @@ var ACTIONS = {
     return source_(a.url).getSheets().map(function (x) { return x.getName(); }).filter(function (n) { return a.url || !TABS[n]; });
   },
 
-  chImportPreview: function (a) { var m = mapped_(a); return { map: m.map, total: m.items.length, fresh: m.fresh.length, sample: m.fresh.slice(0, 5).map(function (p) { return pick_(p, ['Title', 'Authors', 'Contact', 'Email', 'Track', 'FileId']); }), noFile: m.fresh.filter(function (p) { return !p.FileId; }).length, noTrack: m.fresh.filter(function (p) { return !p.Track; }).length }; },
+  chImportPreview: function (a) { var m = mapped_(a); return { map: m.map, total: m.items.length, fresh: m.fresh.length, sample: m.fresh.slice(0, 5).map(function (p) { return pick_(p, ['Title', 'Authors', 'Contact', 'Email', 'Track', 'FileId']); }), noFile: m.fresh.filter(function (p) { return !p.FileId; }).length, noTrack: m.fresh.filter(function (p) { return !p.Track; }).length, guessed: m.fresh.filter(function (p) { return p.guessed; }).length }; },
 
   chImport: function (a) {
     var m = mapped_(a), s = settings_(), taken = m.fresh.map(function (p) { return p.ID; }), n = Number(nextId_(s).slice(s.IdPrefix.length));
@@ -576,9 +576,12 @@ function mapped_(a) {
     items.push(p);
     var file = String(p.FileId || '').match(/[-\w]{25,}/); p.FileId = file ? file[0] : '';
     p.Contact = p.Contact || p.Authors || 'Author'; p.Authors = p.Authors || p.Contact;
+    if (/^(na|n\/a|nil|none|no|-+)$/i.test(p.Authors)) p.Authors = p.Contact;
+    if (norm_(p.Authors).indexOf(norm_(p.Contact)) < 0) p.Authors = p.Contact + ', ' + p.Authors; // forms often ask only for co-authors
     p.Affiliation = p.Affiliation || ''; p.Abstract = p.Abstract || '';
     var t = norm_(p.Track), n = String(p.Track || '').match(/^\s*(?:track\s*)?(\d+)/i);
     p.Track = tr.filter(function (x) { return t && (norm_(x) === t || norm_(x).indexOf(t) >= 0 || t.indexOf(norm_(x)) >= 0); })[0] || (n && tr[n[1] - 1]) || '';
+    if (!p.Track) { p.Track = guessTrack_(p.Title + ' ' + p.Abstract, tr); p.guessed = !!p.Track; }
     var k1 = norm_(p.Title) + '|' + p.Email.toLowerCase();
     p.SourceKey = 'import:' + k1;
     if (known[k1] || known[p.SourceKey]) return;
@@ -589,6 +592,27 @@ function mapped_(a) {
   var names = {};
   Object.keys(map).forEach(function (k) { names[k] = head[map[k]]; });
   return { map: names, items: items, fresh: fresh };
+}
+
+/** Suggests a track from words in the title. The first track listed here with the most matches wins. */
+var HINTS = [
+  [/ethic|explainab|\bxai\b|cyber|security|secure|attack|malware|phish|intrusion|privacy|fraud|deepfake|cryptograph|encrypt|blockchain|governance/gi, /ethic|security/i],
+  [/quantum|qubit|\bqml\b/gi, /quantum/i],
+  [/reinforcement|robot|drone|\buav\b|autonomous vehicle/gi, /reinforcement|robot/i],
+  [/\biot\b|internet of things|edge|sensor|wsn|lora|embedded|energy[- ]aware|energy[- ]efficien|wireless/gi, /edge|iot/i],
+  [/health|medical|disease|clinical|patient|cancer|tumou?r|diabet|agricultur|crop|farm|soil|plant|irrigation|smart (city|cities|grid|traffic)|traffic|infrastructure/gi, /health|agricultur/i],
+  [/\bllms?\b|language model|\bgpt|multi-?agent|chatbot|generative|\brag\b|transformer/gi, /language model|multi-agent/i],
+  [/agentic|\bagents?\b|planning|decision[- ]making/gi, /agentic/i],
+  [/vision|image|video|face|facial|object detection|\bnlp\b|natural language|text|sentiment|speech|translation|ocr|gesture|sign language/gi, /vision/i],
+  [/machine learning|deep learning|neural|\bcnn\b|\blstm\b|classif|predict|forecast|cluster|regression|optimi[sz]ation|feature selection/gi, /machine learning/i]
+];
+function guessTrack_(text, tr) {
+  var best = 0, pick = '';
+  HINTS.forEach(function (h) {
+    var n = (String(text).match(h[0]) || []).length, t = tr.filter(function (x) { return h[1].test(x) && !(/^quantum/i.test(x) && !/quantum/.test(h[1].source)); })[0];
+    if (n > best && t) { best = n; pick = t; }
+  });
+  return pick;
 }
 
 /* ---------- files ---------- */
