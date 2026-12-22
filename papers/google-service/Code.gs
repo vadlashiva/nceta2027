@@ -90,7 +90,7 @@ function showChairLink() {
 }
 
 function emailChairLink_(link) {
-  MailApp.sendEmail(owner_(), 'Your private chair link for the paper system', 'Keep this link private. Anyone who has it can manage the conference.\n\n' + link);
+  MailApp.sendEmail({ to: owner_(), subject: 'Your private chair link for the paper system', body: 'Keep this link private. Anyone who has it can manage the conference.\n\n' + link });
 }
 
 function replaceChairLink() {
