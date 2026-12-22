@@ -4,6 +4,10 @@
  * Papers, reviewers and reviews live in the sheet; files live in a private Drive folder.
  */
 
+/* Leave empty when this script was opened from the sheet (Extensions > Apps Script).
+   For a standalone script, put the sheet's ID here: the long part of its address between /d/ and /edit. */
+var SHEET_ID = '';
+
 var TABS = {
   Papers: ['ID', 'Submitted', 'Title', 'Abstract', 'Track', 'Authors', 'Contact', 'Email', 'Phone', 'Affiliation',
     'FileId', 'BlindFileId', 'Similarity', 'Status', 'Note', 'DecidedOn', 'NotifiedOn', 'CameraFileId', 'CameraOn',
@@ -60,7 +64,7 @@ function onOpen() {
 }
 
 function setup() {
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var ss = SHEET_ID ? SpreadsheetApp.openById(SHEET_ID) : SpreadsheetApp.getActiveSpreadsheet();
   Object.keys(TABS).forEach(function (name) {
     var sh = ss.getSheetByName(name);
     if (sh) { sh.getRange(1, 1, 1, TABS[name].length).setValues([TABS[name]]); return; } // adds columns from a newer version
@@ -79,9 +83,14 @@ function setup() {
 
 function showChairLink() {
   var key = PropertiesService.getScriptProperties().getProperty('CHAIR_KEY');
-  var msg = !key ? 'Run "1. Set up" first.'
-    : 'Keep this link private. Anyone who has it can manage the conference.\n\n' + link_(settings_(), 'p=chair&t=' + key);
-  SpreadsheetApp.getUi().alert(msg);
+  if (!key) throw new Error('Run setup first.');
+  var link = link_(settings_(), 'p=chair&t=' + key);
+  if (SHEET_ID) return emailChairLink_(link); // a standalone script has no sheet window to show it in
+  SpreadsheetApp.getUi().alert('Keep this link private. Anyone who has it can manage the conference.\n\n' + link);
+}
+
+function emailChairLink_(link) {
+  MailApp.sendEmail(owner_(), 'Your private chair link for the paper system', 'Keep this link private. Anyone who has it can manage the conference.\n\n' + link);
 }
 
 function replaceChairLink() {
