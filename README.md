@@ -54,7 +54,7 @@ nceta2027/
 | University logo | Replace `images/logo.png` (square PNG) |
 | Speaker names, photos, bios | `speakers.html` (put photos in `images/speakers/`) |
 | Google Form link | Search for `forms.gle/REPLACE-WITH-YOUR-FORM` in `registration.html` |
-| UPI ID and QR code | Search for `nceta2027@upi` in `registration.html`; add `images/payment-qr.png` and swap the QR placeholder for `<img src="images/payment-qr.png" alt="UPI QR code for NCETA-2027 fees">` |
+| UPI ID and QR code | "UPI" card in `registration.html`: add the official UPI ID, and `images/payment-qr.png` for the QR code |
 | Bank details | Bank-transfer table in `registration.html` |
 | Paper system | See `papers/README.md` |
 | Hotels | `venue.html` |
