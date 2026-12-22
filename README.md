@@ -1,5 +1,7 @@
 # NCETA-2027 Conference Website
 
+> The official conference website is https://reliable-lavender-crow-84.hostingersite.com/. The pages at the top level of this repository now only redirect there; the earlier pages remain in the git history. The paper system in `papers/` is in use.
+
 Website of the **National Conference on Emerging Trends and Applications (NCETA-2027)**, 7–8 January 2027 (hybrid mode).
 
 Organized by the Departments of Computer Science and Engineering (CSE), CSE (AI & ML) and Computer Applications (CA), Kishkinda University, Ballari, Karnataka, India.
@@ -11,8 +13,8 @@ NCETA-2027 is a platform for researchers, academicians, industry professionals, 
 | Activity | Date |
 |---|---|
 | Registration Deadline | 26 December 2026 |
-| Full Paper Submission | 21 December 2026 |
-| Acceptance Notification | 28 December 2026 |
+| Full Paper Submission | 26 December 2026 |
+| Acceptance Notification | 31 December 2026 |
 | Camera Ready Paper Submission | 4 January 2027 |
 | Conference Dates | 7–8 January 2027 |
 | Proceedings Publication | Mid-February 2027 |
